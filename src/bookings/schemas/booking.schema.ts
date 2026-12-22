@@ -26,10 +26,11 @@ export const BookingDateSchema = z.string()
 
 // ฟิลด์พื้นฐานใช้ร่วมกันระหว่าง POST และ PATCH; strict ปฏิเสธ key ที่ไม่มีใน schema
 const BookingFieldsSchema = z.object({
-  room: BookingRoomSchema,
-  bookedBy: z.string().trim().min(1, 'ต้องระบุชื่อผู้จอง').max(80),
+  room: z.string().trim().min(1, 'ต้องระบุห้อง').max(20),
+  bookingCode: z.string().trim().min(1, 'ต้องระบุ bookingCode').max(20),
+  bookedBy: z.string().trim().min(1, 'ต้องระบุชื่อผู้จอง').max(100),
   date: BookingDateSchema,
-  startHour: z.number().int().min(8).max(18),
+  startHour: z.number().int().min(8).max(20),
   hours: z.number().int().min(1).max(4),
 }).strict();
 
@@ -62,9 +63,16 @@ export type UpdateBookingDto = z.infer<typeof UpdateBookingSchema>;
 
 // GET รับ room/date เป็นตัวกรอง และแปลง page/limit จาก query string
 export const QueryBookingsSchema = z.object({
-  room: BookingRoomSchema.optional(),
+  room: z.string().trim().min(1).max(20).optional(),
   date: BookingDateSchema.optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 export type QueryBookingsDto = z.infer<typeof QueryBookingsSchema>;
+
+export const SearchBookingsSchema = z.object({
+  q: z.string().trim().min(1, 'ต้องระบุคำค้น q'),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+});
+export type SearchBookingsDto = z.infer<typeof SearchBookingsSchema>;

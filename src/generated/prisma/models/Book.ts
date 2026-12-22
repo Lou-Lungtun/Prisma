@@ -30,12 +30,14 @@ export type BookAvgAggregateOutputType = {
   id: number | null
   price: runtime.Decimal | null
   year: number | null
+  stock: number | null
 }
 
 export type BookSumAggregateOutputType = {
   id: number | null
   price: runtime.Decimal | null
   year: number | null
+  stock: number | null
 }
 
 export type BookMinAggregateOutputType = {
@@ -45,6 +47,8 @@ export type BookMinAggregateOutputType = {
   category: string | null
   price: runtime.Decimal | null
   year: number | null
+  isbn: string | null
+  stock: number | null
   createdAt: Date | null
 }
 
@@ -55,6 +59,8 @@ export type BookMaxAggregateOutputType = {
   category: string | null
   price: runtime.Decimal | null
   year: number | null
+  isbn: string | null
+  stock: number | null
   createdAt: Date | null
 }
 
@@ -65,6 +71,8 @@ export type BookCountAggregateOutputType = {
   category: number
   price: number
   year: number
+  isbn: number
+  stock: number
   createdAt: number
   _all: number
 }
@@ -74,12 +82,14 @@ export type BookAvgAggregateInputType = {
   id?: true
   price?: true
   year?: true
+  stock?: true
 }
 
 export type BookSumAggregateInputType = {
   id?: true
   price?: true
   year?: true
+  stock?: true
 }
 
 export type BookMinAggregateInputType = {
@@ -89,6 +99,8 @@ export type BookMinAggregateInputType = {
   category?: true
   price?: true
   year?: true
+  isbn?: true
+  stock?: true
   createdAt?: true
 }
 
@@ -99,6 +111,8 @@ export type BookMaxAggregateInputType = {
   category?: true
   price?: true
   year?: true
+  isbn?: true
+  stock?: true
   createdAt?: true
 }
 
@@ -109,6 +123,8 @@ export type BookCountAggregateInputType = {
   category?: true
   price?: true
   year?: true
+  isbn?: true
+  stock?: true
   createdAt?: true
   _all?: true
 }
@@ -206,6 +222,8 @@ export type BookGroupByOutputType = {
   category: string
   price: runtime.Decimal
   year: number
+  isbn: string | null
+  stock: number
   createdAt: Date
   _count: BookCountAggregateOutputType | null
   _avg: BookAvgAggregateOutputType | null
@@ -239,6 +257,8 @@ export type BookWhereInput = {
   category?: Prisma.StringFilter<"Book"> | string
   price?: Prisma.DecimalFilter<"Book"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   year?: Prisma.IntFilter<"Book"> | number
+  isbn?: Prisma.StringNullableFilter<"Book"> | string | null
+  stock?: Prisma.IntFilter<"Book"> | number
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
 }
 
@@ -249,12 +269,15 @@ export type BookOrderByWithRelationInput = {
   category?: Prisma.SortOrder
   price?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  isbn?: Prisma.SortOrderInput | Prisma.SortOrder
+  stock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _relevance?: Prisma.BookOrderByRelevanceInput
 }
 
 export type BookWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  isbn?: string
   AND?: Prisma.BookWhereInput | Prisma.BookWhereInput[]
   OR?: Prisma.BookWhereInput[]
   NOT?: Prisma.BookWhereInput | Prisma.BookWhereInput[]
@@ -263,8 +286,9 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   category?: Prisma.StringFilter<"Book"> | string
   price?: Prisma.DecimalFilter<"Book"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   year?: Prisma.IntFilter<"Book"> | number
+  stock?: Prisma.IntFilter<"Book"> | number
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
-}, "id">
+}, "id" | "isbn">
 
 export type BookOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -273,6 +297,8 @@ export type BookOrderByWithAggregationInput = {
   category?: Prisma.SortOrder
   price?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  isbn?: Prisma.SortOrderInput | Prisma.SortOrder
+  stock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.BookCountOrderByAggregateInput
   _avg?: Prisma.BookAvgOrderByAggregateInput
@@ -291,6 +317,8 @@ export type BookScalarWhereWithAggregatesInput = {
   category?: Prisma.StringWithAggregatesFilter<"Book"> | string
   price?: Prisma.DecimalWithAggregatesFilter<"Book"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   year?: Prisma.IntWithAggregatesFilter<"Book"> | number
+  isbn?: Prisma.StringNullableWithAggregatesFilter<"Book"> | string | null
+  stock?: Prisma.IntWithAggregatesFilter<"Book"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Book"> | Date | string
 }
 
@@ -300,6 +328,8 @@ export type BookCreateInput = {
   category: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   year: number
+  isbn?: string | null
+  stock?: number
   createdAt?: Date | string
 }
 
@@ -310,6 +340,8 @@ export type BookUncheckedCreateInput = {
   category: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   year: number
+  isbn?: string | null
+  stock?: number
   createdAt?: Date | string
 }
 
@@ -319,6 +351,8 @@ export type BookUpdateInput = {
   category?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -329,6 +363,8 @@ export type BookUncheckedUpdateInput = {
   category?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -339,6 +375,8 @@ export type BookCreateManyInput = {
   category: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   year: number
+  isbn?: string | null
+  stock?: number
   createdAt?: Date | string
 }
 
@@ -348,6 +386,8 @@ export type BookUpdateManyMutationInput = {
   category?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -358,6 +398,8 @@ export type BookUncheckedUpdateManyInput = {
   category?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   year?: Prisma.IntFieldUpdateOperationsInput | number
+  isbn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -374,6 +416,8 @@ export type BookCountOrderByAggregateInput = {
   category?: Prisma.SortOrder
   price?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  isbn?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -381,6 +425,7 @@ export type BookAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   price?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
 }
 
 export type BookMaxOrderByAggregateInput = {
@@ -390,6 +435,8 @@ export type BookMaxOrderByAggregateInput = {
   category?: Prisma.SortOrder
   price?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  isbn?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -400,6 +447,8 @@ export type BookMinOrderByAggregateInput = {
   category?: Prisma.SortOrder
   price?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  isbn?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -407,6 +456,7 @@ export type BookSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   price?: Prisma.SortOrder
   year?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -429,6 +479,10 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -442,6 +496,8 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   category?: boolean
   price?: boolean
   year?: boolean
+  isbn?: boolean
+  stock?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["book"]>
 
@@ -454,10 +510,12 @@ export type BookSelectScalar = {
   category?: boolean
   price?: boolean
   year?: boolean
+  isbn?: boolean
+  stock?: boolean
   createdAt?: boolean
 }
 
-export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "author" | "category" | "price" | "year" | "createdAt", ExtArgs["result"]["book"]>
+export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "author" | "category" | "price" | "year" | "isbn" | "stock" | "createdAt", ExtArgs["result"]["book"]>
 
 export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Book"
@@ -469,6 +527,8 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     category: string
     price: runtime.Decimal
     year: number
+    isbn: string | null
+    stock: number
     createdAt: Date
   }, ExtArgs["result"]["book"]>
   composites: {}
@@ -845,6 +905,8 @@ export interface BookFieldRefs {
   readonly category: Prisma.FieldRef<"Book", 'String'>
   readonly price: Prisma.FieldRef<"Book", 'Decimal'>
   readonly year: Prisma.FieldRef<"Book", 'Int'>
+  readonly isbn: Prisma.FieldRef<"Book", 'String'>
+  readonly stock: Prisma.FieldRef<"Book", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Book", 'DateTime'>
 }
     

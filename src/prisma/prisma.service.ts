@@ -11,7 +11,10 @@ export class PrismaService extends PrismaClient
     constructor() {
         const url = process.env.DATABASE_URL;
         if (!url) throw new Error('ต้องกำหนด DATABASE_URL');
-        super({ adapter: new PrismaMariaDb(url) });
+        super({
+            adapter: new PrismaMariaDb(url),
+            log: [{ emit: 'stdout', level: 'query' }]
+        });
     }
 
     //สั่ง connect กับฐานข้อมูล

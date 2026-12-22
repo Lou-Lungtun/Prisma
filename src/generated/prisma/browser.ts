@@ -22,3 +22,43 @@ export * from './enums.js';
  * 
  */
 export type Book = Prisma.BookModel
+/**
+ * Model Booking
+ * 
+ */
+export type Booking = Prisma.BookingModel
+/**
+ * Model Region
+ * 
+ */
+export type Region = Prisma.RegionModel
+/**
+ * Model Province
+ * 
+ */
+export type Province = Prisma.ProvinceModel
+/**
+ * Model District
+ * 
+ */
+export type District = Prisma.DistrictModel
+/**
+ * Model FoodType
+ * 
+ */
+export type FoodType = Prisma.FoodTypeModel
+/**
+ * Model Restaurant
+ * 
+ */
+export type Restaurant = Prisma.RestaurantModel
+/**
+ * Model RestaurantFoodType
+ * 
+ */
+export type RestaurantFoodType = Prisma.RestaurantFoodTypeModel
+/**
+ * Model MichelinAward
+ * 
+ */
+export type MichelinAward = Prisma.MichelinAwardModel

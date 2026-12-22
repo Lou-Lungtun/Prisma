@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { books } from '../src/books/books.data.js';
+import { bookings } from '../src/bookings/bookings.data.js';
 
 
 const url = process.env.DATABASE_URL;
@@ -14,6 +15,16 @@ try {
             prisma.book.upsert({
                 where: { id: book.id },
                 create: book,
+                update: {},
+            }),
+        ),
+    );
+
+    await prisma.$transaction(
+        bookings.map((booking) =>
+            prisma.booking.upsert({
+                where: { id: booking.id },
+                create: booking,
                 update: {},
             }),
         ),

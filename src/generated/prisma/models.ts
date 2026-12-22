@@ -9,4 +9,12 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Book.js'
+export type * from './models/Booking.js'
+export type * from './models/Region.js'
+export type * from './models/Province.js'
+export type * from './models/District.js'
+export type * from './models/FoodType.js'
+export type * from './models/Restaurant.js'
+export type * from './models/RestaurantFoodType.js'
+export type * from './models/MichelinAward.js'
 export type * from './commonInputTypes.js'

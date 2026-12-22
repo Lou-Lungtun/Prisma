@@ -51,7 +51,15 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Book: 'Book'
+  Book: 'Book',
+  Booking: 'Booking',
+  Region: 'Region',
+  Province: 'Province',
+  District: 'District',
+  FoodType: 'FoodType',
+  Restaurant: 'Restaurant',
+  RestaurantFoodType: 'RestaurantFoodType',
+  MichelinAward: 'MichelinAward'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -77,10 +85,102 @@ export const BookScalarFieldEnum = {
   category: 'category',
   price: 'price',
   year: 'year',
+  isbn: 'isbn',
+  stock: 'stock',
   createdAt: 'createdAt'
 } as const
 
 export type BookScalarFieldEnum = (typeof BookScalarFieldEnum)[keyof typeof BookScalarFieldEnum]
+
+
+export const BookingScalarFieldEnum = {
+  id: 'id',
+  room: 'room',
+  bookingCode: 'bookingCode',
+  bookedBy: 'bookedBy',
+  date: 'date',
+  startHour: 'startHour',
+  hours: 'hours'
+} as const
+
+export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
+
+
+export const RegionScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type RegionScalarFieldEnum = (typeof RegionScalarFieldEnum)[keyof typeof RegionScalarFieldEnum]
+
+
+export const ProvinceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  regionId: 'regionId'
+} as const
+
+export type ProvinceScalarFieldEnum = (typeof ProvinceScalarFieldEnum)[keyof typeof ProvinceScalarFieldEnum]
+
+
+export const DistrictScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  provinceId: 'provinceId'
+} as const
+
+export type DistrictScalarFieldEnum = (typeof DistrictScalarFieldEnum)[keyof typeof DistrictScalarFieldEnum]
+
+
+export const FoodTypeScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type FoodTypeScalarFieldEnum = (typeof FoodTypeScalarFieldEnum)[keyof typeof FoodTypeScalarFieldEnum]
+
+
+export const RestaurantScalarFieldEnum = {
+  id: 'id',
+  tatPlaceId: 'tatPlaceId',
+  nameTh: 'nameTh',
+  nameEn: 'nameEn',
+  address: 'address',
+  postcode: 'postcode',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  phone: 'phone',
+  email: 'email',
+  website: 'website',
+  facebook: 'facebook',
+  highlight: 'highlight',
+  recommendFood: 'recommendFood',
+  openingNote: 'openingNote',
+  acceptsCredit: 'acceptsCredit',
+  acceptsCash: 'acceptsCash',
+  districtId: 'districtId',
+  createdAt: 'createdAt'
+} as const
+
+export type RestaurantScalarFieldEnum = (typeof RestaurantScalarFieldEnum)[keyof typeof RestaurantScalarFieldEnum]
+
+
+export const RestaurantFoodTypeScalarFieldEnum = {
+  restaurantId: 'restaurantId',
+  foodTypeId: 'foodTypeId'
+} as const
+
+export type RestaurantFoodTypeScalarFieldEnum = (typeof RestaurantFoodTypeScalarFieldEnum)[keyof typeof RestaurantFoodTypeScalarFieldEnum]
+
+
+export const MichelinAwardScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  year: 'year',
+  level: 'level'
+} as const
+
+export type MichelinAwardScalarFieldEnum = (typeof MichelinAwardScalarFieldEnum)[keyof typeof MichelinAwardScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -91,11 +191,83 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
 export const BookOrderByRelevanceFieldEnum = {
   title: 'title',
   author: 'author',
-  category: 'category'
+  category: 'category',
+  isbn: 'isbn'
 } as const
 
 export type BookOrderByRelevanceFieldEnum = (typeof BookOrderByRelevanceFieldEnum)[keyof typeof BookOrderByRelevanceFieldEnum]
+
+
+export const BookingOrderByRelevanceFieldEnum = {
+  room: 'room',
+  bookingCode: 'bookingCode',
+  bookedBy: 'bookedBy',
+  date: 'date'
+} as const
+
+export type BookingOrderByRelevanceFieldEnum = (typeof BookingOrderByRelevanceFieldEnum)[keyof typeof BookingOrderByRelevanceFieldEnum]
+
+
+export const RegionOrderByRelevanceFieldEnum = {
+  name: 'name'
+} as const
+
+export type RegionOrderByRelevanceFieldEnum = (typeof RegionOrderByRelevanceFieldEnum)[keyof typeof RegionOrderByRelevanceFieldEnum]
+
+
+export const ProvinceOrderByRelevanceFieldEnum = {
+  name: 'name'
+} as const
+
+export type ProvinceOrderByRelevanceFieldEnum = (typeof ProvinceOrderByRelevanceFieldEnum)[keyof typeof ProvinceOrderByRelevanceFieldEnum]
+
+
+export const DistrictOrderByRelevanceFieldEnum = {
+  name: 'name'
+} as const
+
+export type DistrictOrderByRelevanceFieldEnum = (typeof DistrictOrderByRelevanceFieldEnum)[keyof typeof DistrictOrderByRelevanceFieldEnum]
+
+
+export const FoodTypeOrderByRelevanceFieldEnum = {
+  name: 'name'
+} as const
+
+export type FoodTypeOrderByRelevanceFieldEnum = (typeof FoodTypeOrderByRelevanceFieldEnum)[keyof typeof FoodTypeOrderByRelevanceFieldEnum]
+
+
+export const RestaurantOrderByRelevanceFieldEnum = {
+  tatPlaceId: 'tatPlaceId',
+  nameTh: 'nameTh',
+  nameEn: 'nameEn',
+  address: 'address',
+  postcode: 'postcode',
+  phone: 'phone',
+  email: 'email',
+  website: 'website',
+  facebook: 'facebook',
+  highlight: 'highlight',
+  recommendFood: 'recommendFood',
+  openingNote: 'openingNote'
+} as const
+
+export type RestaurantOrderByRelevanceFieldEnum = (typeof RestaurantOrderByRelevanceFieldEnum)[keyof typeof RestaurantOrderByRelevanceFieldEnum]
+
+
+export const MichelinAwardOrderByRelevanceFieldEnum = {
+  level: 'level'
+} as const
+
+export type MichelinAwardOrderByRelevanceFieldEnum = (typeof MichelinAwardOrderByRelevanceFieldEnum)[keyof typeof MichelinAwardOrderByRelevanceFieldEnum]
 
